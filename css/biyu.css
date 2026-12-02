@@ -1,0 +1,229 @@
+/* =========================================================================
+   PÁGINA BIYU — colección de bolsos personalizables
+   Medidas del wireframe (PC 1920 px, móvil 727 px) con las mismas variables
+   de styles.css (--s, colores y fuentes).
+   ========================================================================= */
+
+/* ---------- Encabezado de la colección (proporción del wireframe: 610 × 234) ----------
+   Logo a la izquierda, texto debajo y la mitad derecha libre. */
+.biyu-hero {
+  position: relative; background: var(--black); color: var(--cream);
+  aspect-ratio: 610 / 234; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: calc(var(--s) * 1.2); padding: calc(var(--s) * 1.5) 7%;
+}
+.biyu-logo { width: 42%; height: auto; }
+.biyu-texto { width: 42%; }
+.biyu-texto p { font-size: max(calc(var(--s) * .85), 12px); line-height: 1.5; }
+
+/* ---------- Personalizador ---------- */
+/* Marco degradado (Blue Berry arriba, #70B1D1 abajo) que contiene la vista y el panel */
+.personalizador {
+  --pad-sup: calc(var(--s) * 4.4); /* espacio superior del marco: aquí vive la barra de herramientas */
+  position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: calc(var(--s) * 1.6);
+  margin: calc(var(--s) * 3) var(--s) 0; align-items: stretch;
+  padding: var(--pad-sup) calc(var(--s) * 2) calc(var(--s) * 2);
+  border-radius: calc(var(--s) * 2.8);
+  background: linear-gradient(180deg, var(--blueberry) 0%, #70B1D1 100%);
+}
+
+/* Barra flotante sobre el bolso, centrada en su vista (como en Animal Crossing) */
+.barra {
+  position: absolute; top: calc(var(--pad-sup) * -1 + var(--s) * 1.1); left: 50%; translate: -50% 0; z-index: 2;
+  display: flex; align-items: center; gap: calc(var(--s) * .4);
+  padding: calc(var(--s) * .4) calc(var(--s) * .9);
+  background: rgba(248, 242, 236, .92); border-radius: 99px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+}
+.herr {
+  width: max(calc(var(--s) * 2.4), 34px); aspect-ratio: 1; border: 0; border-radius: 50%;
+  background: transparent; color: var(--black); display: grid; place-items: center; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.herr svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.herr:hover:not(:disabled) { background: rgba(0, 0, 0, .08); }
+.herr:disabled { opacity: .35; cursor: default; }
+.sep { width: 1px; height: 60%; background: rgba(0, 0, 0, .25); margin: 0 calc(var(--s) * .3); }
+
+.vista {
+  position: relative; /* la barra se centra sobre el bolso */
+  display: grid; place-items: center; padding: calc(var(--s) * 3.4) 0 0; /* deja espacio a la barra y baja el avatar */
+  min-height: calc(var(--s) * 30);
+}
+.avatar { position: relative; width: 94%; aspect-ratio: 491.19 / 262.03; }
+.capa { position: absolute; height: auto; pointer-events: none; }
+.capa[hidden] { display: none; }
+/* Recuadro de los brillos: recortado con la forma del ojo (máscara puesta desde biyu.js) */
+.marco-brillos { mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; }
+.marco-brillos .capa { position: absolute; }
+/* Clips de cabello: se pueden arrastrar */
+.capa.clip { pointer-events: auto; cursor: grab; touch-action: none; }
+.capa.clip.arrastrando { cursor: grabbing; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); }
+.opcion { position: relative; }
+.insignia {
+  position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: 99px;
+  background: var(--black); color: var(--cream); font-size: 11px; font-weight: 700;
+}
+.pista { text-align: center; font-size: 12px; opacity: .75; }
+/* Aviso de DEMO: abajo a la izquierda de la vista, en crema al 50 % */
+.aviso-demo {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font-family: var(--font-body); font-weight: 300;
+  font-size: max(calc(var(--s) * .75), 11px); line-height: 1.4;
+  color: var(--cream); opacity: .5; text-align: left;
+}
+
+.panel {
+  background: var(--cream); border: 3px solid var(--black); border-radius: calc(var(--s) * 2.2);
+  padding: calc(var(--s) * 1.4); display: flex; flex-direction: column; gap: calc(var(--s) * 1.1);
+  height: calc(var(--s) * 34); /* altura fija: la rejilla se desplaza por dentro */
+}
+
+.pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * .8); }
+.pestana {
+  height: max(calc(var(--s) * 2.9), 34px); border: 2px solid var(--black); border-radius: 99px;
+  background: var(--cream); color: var(--black); cursor: pointer;
+  font-family: var(--font-body); font-weight: 700; font-size: max(calc(var(--s) * 1.2), 14px);
+  text-transform: uppercase; letter-spacing: .04em;
+  transition: background-color .25s ease, color .25s ease;
+}
+.pestana:hover { background: var(--lime); }
+.pestana[aria-selected="true"] { background: var(--black); color: var(--cream); }
+
+/* Círculos: una parte del avatar cada uno */
+.subgrupos { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--s) * .6); }
+.circulo {
+  width: max(calc(var(--s) * 3.3), 40px); aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid var(--black); background: #fff; padding: 6px; cursor: pointer;
+  display: grid; place-items: center; overflow: hidden;
+}
+.circulo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.circulo.vacio { background: none; border-style: dashed; }
+.circulo[aria-selected="true"] { outline: 3px solid var(--dragon); outline-offset: 2px; }
+
+/* Muestras de color (piel, cabello, ojos) */
+.colores {
+  display: flex; flex-direction: column; gap: 8px; flex: none; max-height: 42%; overflow-y: auto; scrollbar-width: thin;
+  padding: 8px; /* espacio para que el aro de selección y el zoom al pasar el cursor no se corten ni abran la barra lateral */
+}
+.paleta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.colores.compacta { gap: 4px; }
+.colores.compacta .paleta { gap: 4px; }
+.colores.compacta .muestra { width: 19px; border-width: 1.5px; }
+.colores.compacta .muestra[aria-pressed="true"] { outline-width: 2px; outline-offset: 1px; }
+.colores.compacta .paleta { justify-content: flex-start; align-items: center; }
+.colores.compacta .paleta-titulo { width: auto; min-width: 48px; text-align: left; }
+.paleta-titulo { width: 100%; text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.colores[hidden] { display: none; }
+.muestra {
+  width: max(calc(var(--s) * 1.7), 24px); aspect-ratio: 1; border-radius: 50%; padding: 0;
+  border: 2px solid var(--black); cursor: pointer; transition: transform .15s ease;
+}
+.muestra:hover { transform: scale(1.12); }
+.muestra[aria-pressed="true"] { outline: 3px solid var(--dragon); outline-offset: 2px; }
+
+/* Rejilla de opciones */
+.opciones {
+  flex: 1 1 0; min-height: 0; overflow-y: scroll; align-content: start; grid-auto-rows: max-content;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--s) * .8);
+  padding: 4px 10px 4px 4px; scrollbar-width: thin; scrollbar-color: var(--black) transparent;
+}
+.opciones::-webkit-scrollbar { width: 8px; }
+.opciones::-webkit-scrollbar-thumb { background: var(--black); border-radius: 99px; }
+.opcion {
+  align-self: start; aspect-ratio: 1; border: 2px solid var(--black); border-radius: calc(var(--s) * 1.1);
+  background: #fff; padding: 12%; cursor: pointer; display: grid; place-items: center; overflow: hidden;
+  font-size: max(calc(var(--s) * .9), 11px);
+}
+.opcion img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* Símbolo de "Ninguno": círculo tachado */
+.icono-ninguno { width: 55%; height: 55%; fill: none; stroke: var(--black); stroke-width: 2; stroke-linecap: round; opacity: .55; }
+.opcion:hover { outline: 2px solid var(--black); outline-offset: 2px; }
+.opcion.is-on { outline: 3px solid var(--dragon); outline-offset: 2px; }
+
+/* ---------- Compra ---------- */
+.comprar-zona { margin: calc(var(--s) * 2) var(--s) 0; text-align: center; }
+.comprar {
+  width: 100%; height: max(calc(var(--s) * 5), 64px); border: 0; border-radius: 99px;
+  background: var(--black); color: var(--cream); cursor: pointer;
+  font-family: var(--font-body); font-weight: 700; font-size: max(calc(var(--s) * 2), 20px);
+  text-transform: uppercase; letter-spacing: .04em;
+  transition: background-color .3s ease;
+}
+.comprar:hover { background: var(--dragon); }
+.comprar-aviso { margin-top: .8em; font-size: max(calc(var(--s) * 1.05), 13px); }
+
+/* ---------- Ventana de compra ---------- */
+html.modal-abierto { overflow: hidden; } /* la página de fondo no se desplaza mientras está abierta */
+.modal {
+  position: fixed; inset: 0; margin: auto; padding: 0; /* sin relleno: así un clic en el fondo oscuro cierra y uno dentro no */
+  width: min(calc(var(--s) * 28), calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto;
+  border: 3px solid var(--black); border-radius: calc(var(--s) * 2.2);
+  background: var(--cream); color: var(--black);
+}
+.modal::backdrop { background: rgba(37, 37, 37, .62); }
+.modal[open] { animation: aparecer-modal .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes aparecer-modal { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+.modal-cuerpo { padding: calc(var(--s) * 1.8); }
+.modal-cerrar {
+  position: absolute; top: calc(var(--s) * .8); right: calc(var(--s) * .8); z-index: 1;
+  width: max(calc(var(--s) * 2.4), 36px); aspect-ratio: 1; border: 2px solid var(--black); border-radius: 50%;
+  background: var(--cream); color: var(--black); display: grid; place-items: center; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.modal-cerrar svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.modal-cerrar:hover { background: var(--lime); }
+.modal-titulo {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .95;
+  font-size: max(calc(var(--s) * 2.6), 30px); padding-right: calc(var(--s) * 2.6);
+}
+.modal-texto { margin-top: .6em; font-size: max(calc(var(--s) * .95), 14px); line-height: 1.45; }
+.modal-vista {
+  width: 100%; height: auto; margin-top: calc(var(--s) * 1.1);
+  border-radius: calc(var(--s) * 1.2); border: 2px solid var(--black);
+}
+.modal form { margin-top: calc(var(--s) * 1.1); display: flex; flex-direction: column; gap: calc(var(--s) * .9); }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.campo input {
+  height: max(calc(var(--s) * 2.9), 46px); padding: 0 1.1em; width: 100%;
+  border: 2px solid var(--black); border-radius: 99px; background: #fff;
+  font-size: max(calc(var(--s) * 1.1), 16px); /* 16 px como mínimo: así el iPhone no hace zoom al escribir */
+}
+.campo input::placeholder { color: rgba(37, 37, 37, .45); }
+.campo input[aria-invalid="true"], .acepto input[aria-invalid="true"] { border-color: var(--dragon); outline: 2px solid var(--dragon); outline-offset: 2px; }
+.acepto { display: flex; align-items: flex-start; gap: 10px; font-size: max(calc(var(--s) * .8), 13px); line-height: 1.4; cursor: pointer; }
+.acepto input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--black); cursor: pointer; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } /* campo para robots */
+.modal-error { color: var(--dragon); font-weight: 700; font-size: max(calc(var(--s) * .9), 14px); }
+.modal-enviar {
+  height: max(calc(var(--s) * 3.2), 50px); border: 0; border-radius: 99px;
+  background: var(--black); color: var(--cream); cursor: pointer;
+  font-family: var(--font-body); font-weight: 700; font-size: max(calc(var(--s) * 1.3), 17px);
+  text-transform: uppercase; letter-spacing: .04em;
+  transition: background-color .3s ease;
+}
+.modal-enviar:hover:not(:disabled) { background: var(--dragon); }
+.modal-enviar:disabled { opacity: .55; cursor: default; }
+.modal-gracias { text-align: center; padding: calc(var(--s) * 2) 0 calc(var(--s) * 1); }
+.modal-gracias .modal-titulo { padding-right: 0; font-size: max(calc(var(--s) * 3.4), 38px); }
+.modal-gracias .modal-texto { margin-top: 1em; }
+@media (prefers-reduced-motion: reduce) { .modal[open] { animation: none; } }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 767px) {
+  .biyu-hero { aspect-ratio: auto; display: flex; flex-direction: column; gap: calc(var(--s) * 2); padding: calc(var(--s) * 2) calc(var(--s) * 1.5) calc(var(--s) * 2.5); }
+  .biyu-logo, .biyu-texto { position: static; }
+  .biyu-logo { width: 62%; }
+  .biyu-texto { width: 100%; }
+  .biyu-texto p { font-size: 14px; }
+  .personalizador { grid-template-columns: 1fr; margin: calc(var(--s) * 1.5) var(--s) 0; }
+  .vista { min-height: 0; padding: calc(var(--s) * 3) calc(var(--s) * 1.5); }
+  .avatar { width: 92%; }
+  .comprar-zona { margin: calc(var(--s) * 1.5) var(--s) 0; }
+  .opciones { gap: 8px; }
+  .subgrupos { flex-wrap: nowrap; gap: 6px; } /* los 6 botones con icono caben en una sola fila */
+  .circulo { flex: 1 1 0; width: auto; min-width: 0; max-width: 48px; padding: 4px; }
+  .panel { height: 560px; }
+  .pestana { font-size: 14px; }
+}
